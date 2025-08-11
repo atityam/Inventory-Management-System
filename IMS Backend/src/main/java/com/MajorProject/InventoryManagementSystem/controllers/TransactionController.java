@@ -1,0 +1,72 @@
+package com.MajorProject.InventoryManagementSystem.controllers;
+import com.MajorProject.InventoryManagementSystem.dtos.Response;
+import com.MajorProject.InventoryManagementSystem.dtos.TransactionRequest;
+import com.MajorProject.InventoryManagementSystem.enums.TransactionStatus;
+import com.MajorProject.InventoryManagementSystem.models.Transaction;
+import com.MajorProject.InventoryManagementSystem.services.TransactionService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/transactions")
+@RequiredArgsConstructor
+public class TransactionController {
+
+
+    private final TransactionService transactionService;
+
+    @PostMapping("/purchase")
+    public ResponseEntity<Response> purchaseInventory(@RequestBody @Valid TransactionRequest transactionRequest) {
+        return ResponseEntity.ok(transactionService.purchase(transactionRequest));
+    }
+
+    @PostMapping("/sell")
+    public ResponseEntity<Response> makeSale(@RequestBody @Valid TransactionRequest transactionRequest) {
+        return ResponseEntity.ok(transactionService.sell(transactionRequest));
+    }
+
+    @PostMapping("/return")
+    public ResponseEntity<Response> returnToSupplier(@RequestBody @Valid TransactionRequest transactionRequest) {
+        return ResponseEntity.ok(transactionService.returnToSupplier(transactionRequest));
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<Response> getAllTransactions(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "1000") int size,
+            @RequestParam(required = false) String filter) {
+
+        System.out.println("SEARCH VALUE IS: " +filter);
+        return ResponseEntity.ok(transactionService.getAllTransactions(page, size, filter));
+    }
+
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Response> getTransactionById(@PathVariable Long id) {
+        return ResponseEntity.ok(transactionService.getAllTransactionById(id));
+    }
+
+    // CORRECTED: This method now returns a List of transactions directly
+    // to match the service and the front-end's expectations.
+    @GetMapping("/by-month-year")
+    public ResponseEntity<List<Transaction>> getTransactionByMonthAndYear(
+            @RequestParam int month,
+            @RequestParam int year) {
+
+        List<Transaction> transactions = transactionService.getAllTransactionByMonthAndYear(month, year);
+        return ResponseEntity.ok(transactions);
+    }
+
+    @PutMapping("/{transactionId}")
+    public ResponseEntity<Response> updateTransactionStatus(
+            @PathVariable Long transactionId,
+            @RequestBody TransactionStatus status) {
+
+        return ResponseEntity.ok(transactionService.updateTransactionStatus(transactionId, status));
+    }
+
+
+}
