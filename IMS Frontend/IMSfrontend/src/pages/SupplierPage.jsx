@@ -9,7 +9,6 @@ const SupplierPage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    //fetech all suppliers
     const getSuppliers = async () => {
       try {
         const responseData = await ApiService.getAllSuppliers();
@@ -55,14 +54,12 @@ const handleDeleteSupplier = async (supplierId) => {
 return(
     <Layout>
         {message && <div className="message">{message}</div>}
-        <div className="supplier-page">
-            <div className="supplier-header">
-                <h1>Suppliers</h1>
-                <div className="add-sup">
-                    <button onClick={()=> navigate("/add-supplier")} >Add Supplier</button>
-                </div>
-            </div>
-        </div>
+<div className="supplier-page ">
+    <div className="supplier-header ">
+        <h1>Suppliers</h1>
+        <button onClick={() => navigate("/add-supplier")}>Add Supplier</button>
+    </div>
+</div>
 
         {suppliers && 
         <ul className="supplier-list">

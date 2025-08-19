@@ -241,9 +241,113 @@ export default class ApiService {
     }
 
 
+    // ADDED CLIENT ENDPOINTS
+    static async createClient(clientData) {
+        const response = await axios.post(`${this.BASE_URL}/clients/add`, clientData, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+    
+    static async getAllClients() {
+        const response = await axios.get(`${this.BASE_URL}/clients/all`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
 
+    static async getClientById(clientId) {
+        const response = await axios.get(`${this.BASE_URL}/clients/${clientId}`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
 
+    static async updateClient(clientId, clientData) {
+        const response = await axios.put(`${this.BASE_URL}/clients/update/${clientId}`, clientData, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
 
+    static async deleteClient(clientId) {
+        const response = await axios.delete(`${this.BASE_URL}/clients/delete/${clientId}`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    // ADDED EMPLOYEE ENDPOINTS
+    static async createEmployee(employeeData) {
+        const response = await axios.post(`${this.BASE_URL}/employees/add`, employeeData, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    static async getAllEmployees() {
+        const response = await axios.get(`${this.BASE_URL}/employees/all`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    static async getEmployeeById(employeeId) {
+        const response = await axios.get(`${this.BASE_URL}/employees/${employeeId}`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    static async updateEmployee(employeeId, employeeData) {
+        const response = await axios.put(`${this.BASE_URL}/employees/update/${employeeId}`, employeeData, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    static async deleteEmployee(employeeId) {
+        const response = await axios.delete(`${this.BASE_URL}/employees/delete/${employeeId}`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+    
+    // ADDED PROJECT ENDPOINTS
+    static async createProject(projectData) {
+        const response = await axios.post(`${this.BASE_URL}/projects/add`, projectData, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    static async getAllProjects() {
+        const response = await axios.get(`${this.BASE_URL}/projects/all`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    static async getProjectById(projectId) {
+        const response = await axios.get(`${this.BASE_URL}/projects/${projectId}`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    static async updateProject(projectId, projectData) {
+        const response = await axios.put(`${this.BASE_URL}/projects/update/${projectId}`, projectData, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
+
+    static async deleteProject(projectId) {
+        const response = await axios.delete(`${this.BASE_URL}/projects/delete/${projectId}`, {
+            headers: this.getHeader()
+        });
+        return response.data;
+    }
 
 
     /**Transactions EDNPOINTS */

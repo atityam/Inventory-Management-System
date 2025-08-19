@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import Layout from "../component/Layout";
-import ApiService from "../service/ApiService";
+// Corrected import paths with the .jsx extension
+import Layout from "../component/Layout.jsx";
+import ApiService from "../service/ApiService.js";
 import { useNavigate, useParams } from "react-router-dom";
 
 const AddEditProductPage = () => {
@@ -9,6 +10,7 @@ const AddEditProductPage = () => {
   const [sku, setSku] = useState("");
   const [price, setPrice] = useState("");
   const [stockQuantity, setStokeQuantity] = useState("");
+  const [unitType, setUnitType] = useState(""); // New state for unit type
   const [categoryId, setCategoryId] = useState("");
   const [description, setDescription] = useState("");
   const [imageFile, setImageFile] = useState(null);
@@ -23,7 +25,9 @@ const AddEditProductPage = () => {
     const fetchCategories = async () => {
       try {
         const categoriesData = await ApiService.getAllCategory();
-        setCategories(categoriesData.categories);
+        if(categoriesData && categoriesData.categories && Array.isArray(categoriesData.categories)) {
+            setCategories(categoriesData.categories);
+        }
       } catch (error) {
         showMessage(
           error.response?.data?.message ||
@@ -45,6 +49,7 @@ const AddEditProductPage = () => {
             setCategoryId(productData.product.categoryId);
             setDescription(productData.product.description);
             setImageUrl(productData.product.imageUrl);
+            setUnitType(productData.product.unitType); // Set the unit type
           } else {
             showMessage(productData.message);
           }
@@ -84,6 +89,7 @@ const AddEditProductPage = () => {
     formData.append("sku", sku);
     formData.append("price", price);
     formData.append("stockQuantity", stockQuantity);
+    formData.append("unitType", unitType); // Append new unit type to form data
     formData.append("categoryId", categoryId);
     formData.append("description", description);
     if (imageFile) {
@@ -123,6 +129,22 @@ const AddEditProductPage = () => {
               required
             />
           </div>
+          
+          <div className="form-group">
+            <label>Category</label>
+            <select
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
+              required
+            >
+              <option value="">Select a category</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <div className="form-group">
             <label>Sku</label>
@@ -134,14 +156,35 @@ const AddEditProductPage = () => {
             />
           </div>
 
-          <div className="form-group">
-            <label>Stock Quantity</label>
-            <input
-              type="number"
-              value={stockQuantity}
-              onChange={(e) => setStokeQuantity(e.target.value)}
-              required
-            />
+          <div className="form-group-row">
+            <div className="form-group">
+              <label>Stock Quantity</label>
+              <input
+                type="number"
+                value={stockQuantity}
+                onChange={(e) => setStokeQuantity(e.target.value)}
+                required
+              />
+            </div>
+            
+            <div className="form-group">
+              <label>Unit Type</label>
+              <select
+                value={unitType}
+                onChange={(e) => setUnitType(e.target.value)}
+                required
+              >
+                <option value="">Select Unit</option>
+                <option value="pieces">Pieces</option>
+                <option value="dozen">Dozen</option>
+                <option value="kg">Kg</option>
+                <option value="g">g</option>
+                <option value="l">L</option>
+                <option value="ml">mL</option>
+                <option value="m">m</option>
+                <option value="cm">cm</option>
+              </select>
+            </div>
           </div>
 
           <div className="form-group">
@@ -156,7 +199,6 @@ const AddEditProductPage = () => {
 
           <div className="form-group">
             <label>Description</label>
-
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -164,33 +206,13 @@ const AddEditProductPage = () => {
           </div>
 
           <div className="form-group">
-            <label>Category</label>
-
-            <select
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              required
-            >
-              <option value="">Select a category</option>
-
-              {categories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="form-group">
             <label>Product Image</label>
             <input type="file" onChange={handleImageChange} />
-
             {imageUrl && (
               <img src={imageUrl} alt="preview" className="image-preview" />
             )}
           </div>
           <button type="submit">{isEditing ? "Edit Product" : "Add Product"}</button>
-
         </form>
       </div>
     </Layout>

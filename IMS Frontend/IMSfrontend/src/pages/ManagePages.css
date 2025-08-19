@@ -1,0 +1,47 @@
+/* src/pages/ManagePages.css */
+
+.page-container {
+    padding: 0.5rem;
+}
+
+/* New CSS to prevent horizontal scrolling */
+.table-container {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.table {
+    width: 100%;
+    table-layout: fixed; /* This is crucial for forcing columns to fit */
+    margin-bottom: 0;
+}
+
+.table thead th,
+.table tbody td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Truncates long text */
+    padding: 0.3rem 0.5rem; /* Drastically reduced padding */
+    font-size: 0.75rem; /* Smaller font size */
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #343a40;
+    color: #fff;
+    font-weight: bold;
+}
+
+.table tbody td {
+    border-top: 1px solid #dee2e6;
+}
+
+.table-responsive thead {
+    border-bottom: 2px solid #dee2e6;
+}
+
+.d-flex.gap-2 button {
+    font-size: 0.6rem; /* Even smaller button text */
+    padding: 0.15rem 0.3rem; /* Compact button size */
+    min-width: 40px; /* Ensures buttons have a consistent, small width */
+}
